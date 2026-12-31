@@ -1,0 +1,41 @@
+[package]
+name = "mevault"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "A private, local, encrypted memory about you, shared with local AI agents over MCP"
+license = "MIT"
+repository = "https://github.com/lifeofsoumya/mevault"
+readme = "README.md"
+keywords = ["mcp", "memory", "encrypted", "sqlite", "agents"]
+categories = ["command-line-utilities"]
+publish = false
+
+[lib]
+name = "mevault"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mevault"
+path = "src/main.rs"
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["bundled-sqlcipher", "limits", "backup"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+regex-lite = "0.1"
+getrandom = "0.2"
+zeroize = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
